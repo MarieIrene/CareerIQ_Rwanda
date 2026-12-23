@@ -4,10 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import {
-  ArrowRight, BarChart3, Bot, BriefcaseBusiness, Building2, Check, ChevronDown, Compass, Database,
-  Eye, FileSearch, Fingerprint, Gauge, Globe, GraduationCap, HandCoins, Landmark, Languages, LineChart,
-  Lightbulb, Lock, MapPin, MessageSquareText, PlayCircle, Radar, Scale, School, ShieldCheck, Smartphone,
-  Sparkles, Store, Target, Telescope, TrendingUp, UserRound, Users, Wifi, WifiOff, Zap, Star, Quote,
+  ArrowRight, BarChart3, Bot, BriefcaseBusiness, Building2, Check, ChevronDown, Compass, Database, Eye, FileSearch, Fingerprint, Gauge, Globe, GraduationCap, Landmark, Languages, LineChart, Lightbulb, Lock, MapPin, MessageSquareText, PlayCircle, Radar, Scale, School, ShieldCheck, Smartphone, Sparkles, Store, Target, Telescope, TrendingUp, UserRound, Users, Wifi, WifiOff, Zap, Star, Quote,
 } from "lucide-react";
 import { Area, AreaChart, ResponsiveContainer } from "recharts";
 import { Navbar } from "@/components/landing/navbar";
@@ -50,7 +47,7 @@ function Hero() {
             className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
           >
             CareerIQ Rwanda brings together labour market data, economic indicators and AI forecasting to help job seekers,
-            students, entrepreneurs, institutions and policymakers make better decisions — in Kinyarwanda, English and French.
+            students, entrepreneurs and training institutions make better decisions — in Kinyarwanda, English and French.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3 }} className="mt-8 flex flex-wrap gap-3">
             <LinkButton href="/register" variant="mint" size="lg" iconRight={ArrowRight}>Create free account</LinkButton>
@@ -128,8 +125,8 @@ function Hero() {
 function Integrations() {
   const items = [
     { i: Database, t: "NISR Labour Force Survey" }, { i: Landmark, t: "MIFOTRA" }, { i: Building2, t: "RDB business registry" },
-    { i: Fingerprint, t: "NIDA ID verification" }, { i: BriefcaseBusiness, t: "National job portals" }, { i: HandCoins, t: "MTN MoMo" },
-    { i: HandCoins, t: "Airtel Money" }, { i: MessageSquareText, t: "SMS / USSD gateways" }, { i: LineChart, t: "Economic indicators" },
+    { i: Fingerprint, t: "NIDA ID verification" }, { i: BriefcaseBusiness, t: "National job portals" },
+    { i: MessageSquareText, t: "SMS / USSD gateways" }, { i: LineChart, t: "Economic indicators" },
   ];
   return (
     <section className="py-10">
@@ -179,7 +176,7 @@ const FEATURES = [
   { i: Telescope, t: "Predictive Analytics & Foresight", d: "1, 3 and 5-year forecasts of occupations and skills, with confidence and scenario analysis.", tag: "AI forecasting" },
   { i: Radar, t: "Opportunity Intelligence", d: "Detect opportunities from environmental change, emerging needs, market gaps and future trends.", tag: "Signature" },
   { i: Store, t: "Market & Entrepreneurship", d: "Business ideas, market insight, registration & tax guidance and funding programmes.", tag: "For MSMEs" },
-  { i: Building2, t: "Employer & Institution Tools", d: "Post vacancies, rank candidates, and align curricula with the skills employers demand.", tag: "For partners" },
+  { i: School, t: "Institution Tools", d: "Publish programmes, track graduate outcomes and align curricula with the skills the market demands.", tag: "For TVET & universities" },
   { i: Gauge, t: "Dashboards, Reports & Alerts", d: "Role-based dashboards with maps and charts. Export to PDF, Excel and CSV. Alerts via SMS & email.", tag: "Decision-ready" },
 ];
 
@@ -256,7 +253,6 @@ const AUDIENCES = [
   { id: "students", i: GraduationCap, t: "Students & counsellors", h: "Choose a future with confidence.", pts: ["Careers by demand, salary & outlook", "5-year growth projections", "Programmes that lead to jobs", "Counsellor tools for guiding learners"] },
   { id: "entrepreneurs", i: Store, t: "Entrepreneurs & MSMEs", h: "Spot gaps before others do.", pts: ["Scored business opportunities", "Market insight by sector & district", "Registration, licensing & tax steps", "Grants, loans & incubation"] },
   { id: "institutions", i: School, t: "TVET & universities", h: "Teach the skills the market needs.", pts: ["Publish programmes to learners", "Skills demanded by employers", "Curriculum alignment insights", "Graduate outcome tracking"] },
-  { id: "government", i: Landmark, t: "Government & partners", h: "Evidence for better policy.", pts: ["Indicators by district, gender & age", "Scenario analysis for policy", "Aligned to Vision 2050 & NST", "Exportable reports & partner API"] },
 ];
 
 function Audiences() {
@@ -395,7 +391,7 @@ function Personas() {
   const ps = [
     { n: "Graduate, Huye", r: "Job seeker persona", q: "I see which skills employers in my district want, and the free courses that teach them.", i: "GH" },
     { n: "Cooperative leader, Nyagatare", r: "Entrepreneur persona", q: "The opportunity score helps us compare ideas on demand, competition and start-up cost.", i: "CN" },
-    { n: "Planning officer, Kigali", r: "Policy analyst persona", q: "District-level youth unemployment trends with forecasts help us target programmes.", i: "PK" },
+    { n: "Programme coordinator, TVET", r: "Training institution persona", q: "Seeing which skills are in shortage helps us update our curricula before every intake.", i: "PC" },
   ];
   return (
     <section className="bg-white/60 py-24">
@@ -422,49 +418,10 @@ function Personas() {
   );
 }
 
-/* ================================================================ Pricing */
-function Pricing() {
-  const plans = [
-    { n: "Basic", p: "Free", per: "forever", d: "For every job seeker and student.", f: ["Profile & CV builder", "Career & job matching", "1-year forecasts", "AI assistant (limited)", "USSD & SMS access"], cta: "Start free" },
-    { n: "Premium", p: "RWF 2,000", per: "/ month", d: "For ambitious individuals & entrepreneurs.", f: ["Everything in Basic", "3 & 5-year forecasts", "Unlimited AI assistant", "Opportunity alerts & scoring", "Premium CV templates & exports"], cta: "Upgrade with MoMo", featured: true },
-    { n: "Institution", p: "Custom", per: "", d: "For employers, TVET, universities & government.", f: ["Employer & institution portals", "Analyst dashboards & reports", "Partner API access", "Scenario analysis", "Dedicated support & SLA"], cta: "Contact us" },
-  ];
-  return (
-    <section id="pricing" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8">
-      <Reveal className="mx-auto max-w-2xl text-center">
-        <Badge icon={HandCoins}>Pricing</Badge>
-        <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Free for everyone. Premium when you need more.</h2>
-        <p className="mt-3 text-muted">Pay in RWF with MTN Mobile Money or Airtel Money.</p>
-      </Reveal>
-      <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-3">
-        {plans.map((p, i) => (
-          <Reveal key={p.n} delay={i * 0.1}>
-            <div className={cn("relative flex h-full flex-col rounded-3xl border p-7 shadow-soft",
-              p.featured ? "border-primary-dark bg-gradient-to-b from-primary to-primary-dark text-white shadow-lift lg:-translate-y-3" : "border-line bg-white/85")}>
-              {p.featured && <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary-dark shadow-glow">Most popular</span>}
-              <p className={cn("font-bold", p.featured ? "text-secondary" : "text-primary")}>{p.n}</p>
-              <p className="mt-3"><span className="text-4xl font-extrabold tracking-tight">{p.p}</span> <span className={p.featured ? "text-white/60" : "text-muted"}>{p.per}</span></p>
-              <p className={cn("mt-2 text-sm", p.featured ? "text-white/70" : "text-muted")}>{p.d}</p>
-              <ul className="mt-6 flex-1 space-y-3">
-                {p.f.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm">
-                    <Check className={cn("mt-0.5 size-4 shrink-0", p.featured ? "text-secondary" : "text-success")} />{f}
-                  </li>
-                ))}
-              </ul>
-              <LinkButton href="/register" variant={p.featured ? "mint" : "outline"} className="mt-8 w-full">{p.cta}</LinkButton>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ================================================================ FAQ */
 function FAQ() {
   const qs = [
-    { q: "Is CareerIQ Rwanda free to use?", a: "Yes. Core features — profile, CV builder, job and career matching, 1-year forecasts and USSD/SMS access — are free. Premium adds longer-horizon forecasts, unlimited AI assistance and opportunity alerts." },
+    { q: "Is CareerIQ Rwanda free to use?", a: "Yes. Every feature — profile, CV builder, career and job matching, forecasts, opportunity alerts, the AI assistant and USSD/SMS access — is free for everyone." },
     { q: "Where does the data come from?", a: "From national sources such as NISR surveys, MIFOTRA, RDB and job portals (subject to agreements), employer postings and user-reported data. Every dataset records its source and date." },
     { q: "How is my personal data protected?", a: "We collect consent before processing, encrypt data in transit and at rest, anonymise data used for analytics, and let you view, export or delete your data at any time — in line with Law No. 058/2021." },
     { q: "Can I use it without a smartphone?", a: "Yes. Dial the USSD code on any phone to browse jobs, career matches, training and opportunities, and receive alerts by SMS." },
@@ -525,7 +482,7 @@ function CTA() {
 function Footer() {
   const cols = [
     { h: "Platform", l: [["Career intelligence", "/careers"], ["Labour market", "/labour-market"], ["Forecasts", "/forecasts"], ["Opportunities", "/opportunities"]] },
-    { h: "For partners", l: [["Employers", "/employer"], ["Institutions", "/institution"], ["Reports", "/reports"], ["Partner API", "/admin"]] },
+    { h: "For partners", l: [["Institutions", "/institution"], ["Reports", "/reports"], ["Partner API", "/admin"]] },
     { h: "Support", l: [["Help centre", "/help"], ["USSD & SMS", "/ussd"], ["Privacy & data", "/settings"], ["Contact", "/help"]] },
   ];
   return (
@@ -568,8 +525,7 @@ export default function LandingPage() {
         <Access />
         <Trust />
         <Personas />
-        <Pricing />
-        <FAQ />
+          <FAQ />
         <CTA />
       </main>
       <Footer />
