@@ -3,11 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { Globe, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { LinkButton } from "@/components/ui";
-import { useApp } from "@/components/providers/app-provider";
-import { LANGS } from "@/lib/i18n";
+import { LanguageMenu } from "@/components/language-menu";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -15,14 +14,12 @@ const LINKS = [
   { href: "#how", label: "How it works" },
   { href: "#users", label: "Who it's for" },
   { href: "#access", label: "Access" },
-  { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { lang, setLang } = useApp();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -53,13 +50,7 @@ export function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => setLang(LANGS[(LANGS.findIndex((l) => l.code === lang) + 1) % LANGS.length].code)}
-            className={cn("hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold sm:flex", scrolled ? "text-ink hover:bg-primary-soft" : "text-white hover:bg-white/10")}
-            aria-label="Switch language"
-          >
-            <Globe className="size-4" /> {LANGS.find((l) => l.code === lang)?.short}
-          </button>
+          <LanguageMenu light={!scrolled} />
           <Link href="/login" className={cn("hidden rounded-lg px-3 py-2 text-sm font-semibold sm:block", scrolled ? "text-primary hover:bg-primary-soft" : "text-white hover:bg-white/10")}>
             Sign in
           </Link>
