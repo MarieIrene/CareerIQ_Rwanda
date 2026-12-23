@@ -22,18 +22,18 @@ src/
     page.tsx                 Landing page
     (auth)/                  login · register (5-step, OTP, consent) · forgot-password
     (app)/                   Signed-in area (sidebar shell)
-      dashboard              Role-specific dashboards (7 roles)
+      dashboard              Role-specific dashboards (5 roles)
       profile, cv-builder, careers, skills-gap, training, jobs, applications
       assistant              AI career assistant (EN / RW / FR)
       labour-market, economy, forecasts, opportunities
-      business, funding, employer, institution, reports
+      business, funding, institution, reports
       notifications, admin, ussd, settings, help
   components/                UI kit, charts, app shell, filter bar
   lib/                       data (demo), navigation/roles, i18n, utils
 ```
 
 Use the role switcher in the top bar to view the platform as a job seeker, student, entrepreneur,
-employer, institution, policy analyst or administrator.
+training institution or administrator.
 
 ## Notes
 

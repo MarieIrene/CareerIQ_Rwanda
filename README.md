@@ -15,7 +15,7 @@ business opportunities to support smarter career and business decisions in Rwand
 - Predictive Analytics & Strategic Foresight — 1/3/5-year forecasts and scenario analysis
 - Opportunity Intelligence — opportunities detected from environmental change, emerging needs, market gaps and trends
 - Market & Entrepreneurship Intelligence — business ideas, registration guidance, funding
-- Employer & Institution portals, dashboards, reports, alerts and administration
+- Institution portal, dashboards, reports, alerts and administration
 
 ## Repository structure
 
