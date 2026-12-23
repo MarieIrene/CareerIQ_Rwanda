@@ -7,8 +7,11 @@ import { useApp } from "@/components/providers/app-provider";
 import { LANGS } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** Language picker dropdown. `light` = white text for dark backgrounds. */
-export function LanguageMenu({ light = false, className }: { light?: boolean; className?: string }) {
+/**
+ * Language picker dropdown. `light` = white text for dark backgrounds;
+ * `full` = bordered field showing the full language name (for forms/settings).
+ */
+export function LanguageMenu({ light = false, full = false, className }: { light?: boolean; full?: boolean; className?: string }) {
   const { lang, setLang } = useApp();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -33,11 +36,13 @@ export function LanguageMenu({ light = false, className }: { light?: boolean; cl
         aria-label={`Language: ${current?.label}`}
         className={cn(
           "flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors",
-          light ? "text-white hover:bg-white/10" : "text-ink hover:bg-primary-soft",
+          full
+            ? "min-w-44 border border-line bg-canvas py-1.5 pl-3 pr-2.5 hover:border-primary/40"
+            : light ? "text-white hover:bg-white/10" : "text-ink hover:bg-primary-soft",
         )}
       >
         <Globe className={cn("size-4", !light && "text-primary")} />
-        {current?.short}
+        <span className={cn(full && "flex-1 text-left")}>{full ? current?.label : current?.short}</span>
         <ChevronDown className={cn("size-3.5 opacity-70 transition-transform", open && "rotate-180")} />
       </button>
       <AnimatePresence>

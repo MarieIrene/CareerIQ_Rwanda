@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import {  } from "motion/react";
 import {
   Accessibility, Eye, Fingerprint, Globe, KeyRound, Laptop, LogOut, MonitorSmartphone, Settings, ShieldCheck, Smartphone, Type, Wifi, Contrast, Zap, Receipt,
 } from "lucide-react";
 import { useApp } from "@/components/providers/app-provider";
 import { Badge, Button, Card, CardHeader, PageHeader, Toggle } from "@/components/ui";
-import { LANGS } from "@/lib/i18n";
+import { LanguageMenu } from "@/components/language-menu";
 import { cn } from "@/lib/utils";
 
 function Row({ icon: Icon, title, desc, children }: { icon: typeof Globe; title: string; desc?: string; children: React.ReactNode }) {
@@ -20,7 +19,7 @@ function Row({ icon: Icon, title, desc, children }: { icon: typeof Globe; title:
 }
 
 export default function SettingsPage() {
-  const { lang, setLang, prefs, setPrefs, toast } = useApp();
+  const { prefs, setPrefs, toast } = useApp();
   const [mfa, setMfa] = useState(false);
   const [saver, setSaver] = useState(true);
   const [offline, setOffline] = useState(true);
@@ -33,9 +32,7 @@ export default function SettingsPage() {
           <CardHeader title="Language & region" icon={Globe} />
           <div className="divide-y divide-line/70 px-5 pb-2">
             <Row icon={Globe} title="Interface language" desc="Also used by the AI assistant and SMS">
-              <div className="flex rounded-xl border border-line bg-canvas p-1">
-                {LANGS.map((l) => <button key={l.code} onClick={() => setLang(l.code)} className={cn("rounded-lg px-3 py-1.5 text-sm font-semibold", lang === l.code ? "bg-primary text-white shadow" : "text-muted")}>{l.label}</button>)}
-              </div>
+              <LanguageMenu full />
             </Row>
             <Row icon={Receipt} title="Currency & format" desc="Rwandan Franc (RWF) · DD/MM/YYYY"><Badge tone="teal">RWF</Badge></Row>
           </div>
