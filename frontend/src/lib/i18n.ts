@@ -26,7 +26,6 @@ const dict = {
   opportunities: { en: "Opportunities", rw: "Amahirwe", fr: "Opportunités" },
   business: { en: "Business Hub", rw: "Ubucuruzi", fr: "Espace entreprise" },
   funding: { en: "Funding", rw: "Inkunga n'inguzanyo", fr: "Financement" },
-  employer: { en: "Employer Portal", rw: "Abakoresha", fr: "Espace employeur" },
   institution: { en: "Institution Portal", rw: "Ibigo by'amashuri", fr: "Espace institution" },
   reports: { en: "Reports", rw: "Raporo", fr: "Rapports" },
   notifications: { en: "Notifications", rw: "Ubutumwa", fr: "Notifications" },

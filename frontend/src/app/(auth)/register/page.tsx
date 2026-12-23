@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowLeft, ArrowRight, BriefcaseBusiness, Building2, Check, Fingerprint, GraduationCap, Landmark,
-  Mail, MessageSquareText, Phone, School, ShieldCheck, Store, PartyPopper,
+  ArrowLeft, ArrowRight, BriefcaseBusiness, Check, Fingerprint, GraduationCap, Mail, MessageSquareText, Phone, School, ShieldCheck, Store, PartyPopper,
 } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { Button, Field, Input, Select, Tabs } from "@/components/ui";
@@ -19,9 +18,7 @@ const ROLE_CARDS: { id: Role; t: string; d: string; i: typeof Phone }[] = [
   { id: "jobseeker", t: "Job seeker", d: "Find jobs & build skills", i: BriefcaseBusiness },
   { id: "student", t: "Student / Counsellor", d: "Explore careers", i: GraduationCap },
   { id: "entrepreneur", t: "Entrepreneur / MSME", d: "Grow a business", i: Store },
-  { id: "employer", t: "Employer", d: "Hire talent", i: Building2 },
   { id: "institution", t: "Training institution", d: "Align curricula", i: School },
-  { id: "analyst", t: "Government / Analyst", d: "Policy insight", i: Landmark },
 ];
 
 const STEPS = ["Account", "Role", "Verify", "Details", "Consent"];

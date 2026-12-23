@@ -17,9 +17,7 @@ type Tab = "users" | "data" | "taxonomy" | "api" | "audit" | "security";
 
 const USERS = [
   { n: "Aline Uwase", r: "Job Seeker", d: "Gasabo", s: "Active", mfa: false, last: "Today" },
-  { n: "Inzira Analytics Ltd", r: "Employer", d: "Gasabo", s: "Active", mfa: true, last: "Today" },
   { n: "TVET Centre Kicukiro", r: "Training Institution", d: "Kicukiro", s: "Active", mfa: true, last: "Yesterday" },
-  { n: "keza.analyst", r: "Policy Analyst", d: "Nyarugenge", s: "Active", mfa: true, last: "Today" },
   { n: "Imbuto Agri Co-op", r: "Entrepreneur / MSME", d: "Nyagatare", s: "Pending verification", mfa: false, last: "3 days ago" },
   { n: "user #48211", r: "Job Seeker", d: "—", s: "Suspended", mfa: false, last: "20 Dec" },
 ];
@@ -27,9 +25,7 @@ const USERS = [
 const PERMS = ["View dashboards", "Export reports", "Post vacancies", "Publish programmes", "Manage data sources", "Manage users", "API access"];
 const MATRIX: Record<string, boolean[]> = {
   "Job Seeker": [true, false, false, false, false, false, false],
-  "Employer": [true, true, true, false, false, false, false],
   "Training Institution": [true, true, false, true, false, false, false],
-  "Policy Analyst": [true, true, false, false, false, false, true],
   "Administrator": [true, true, true, true, true, true, true],
 };
 

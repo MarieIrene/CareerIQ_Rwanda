@@ -457,9 +457,9 @@ export const DATA_SOURCES = [
 ];
 
 export const AUDIT_LOG = [
-  { who: "admin.mugisha", action: "Updated role permissions", target: "Policy Analyst", time: "22 Dec 2026 14:02", ip: "10.0.4.21" },
+  { who: "admin.mugisha", action: "Updated role permissions", target: "Training Institution", time: "22 Dec 2026 14:02", ip: "10.0.4.21" },
   { who: "system", action: "Retrained model", target: "Occupation demand forecaster v3.2.0", time: "22 Dec 2026 03:00", ip: "—" },
-  { who: "analyst.keza", action: "Exported report (PDF)", target: "Youth unemployment by district", time: "21 Dec 2026 16:44", ip: "10.0.7.12" },
+  { who: "admin.ingabire", action: "Exported report (PDF)", target: "Youth unemployment by district", time: "21 Dec 2026 16:44", ip: "10.0.7.12" },
   { who: "admin.mugisha", action: "Added data source", target: "Employer CSV uploads", time: "21 Dec 2026 11:18", ip: "10.0.4.21" },
   { who: "partner.api", action: "API access – labour demand", target: "/v1/labour/demand", time: "21 Dec 2026 09:30", ip: "41.186.x.x" },
   { who: "admin.ingabire", action: "Suspended user", target: "user #48211 (spam)", time: "20 Dec 2026 17:05", ip: "10.0.4.33" },

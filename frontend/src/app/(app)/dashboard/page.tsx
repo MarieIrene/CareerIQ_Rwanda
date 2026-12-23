@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {
-  Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import {
   ArrowRight, BarChart3, Bot, BriefcaseBusiness, Building2, CalendarClock, CheckCircle2, Compass,
@@ -13,7 +13,7 @@ import { useApp } from "@/components/providers/app-provider";
 import {
   Badge, Card, CardHeader, LinkButton, PageHeader, Progress, ScoreRing, StatCard, Stagger, StaggerItem,
 } from "@/components/ui";
-import { BRAND, BRAND_MINT, ChartCard, ChartTooltip, DistrictTileMap, SERIES, axisProps, gridProps } from "@/components/charts";
+import { BRAND, ChartCard, ChartTooltip, SERIES, axisProps, gridProps } from "@/components/charts";
 import {
   APPLICATIONS, AUDIT_LOG, COURSES, DATA_SOURCES, DEMAND_BY_SECTOR, FUNDING, JOBS, LABOUR_TREND, MODEL_VERSIONS,
   OCCUPATIONS, OPPORTUNITIES, SKILLS_BALANCE, USER, careerFit, opportunityScore,
@@ -245,54 +245,6 @@ function EntrepreneurDashboard() {
   );
 }
 
-/* ================================================================ Employer */
-function EmployerDashboard() {
-  const funnel = [{ s: "Views", v: 4820 }, { s: "Applicants", v: 642 }, { s: "Shortlisted", v: 88 }, { s: "Interviewed", v: 31 }, { s: "Hired", v: 9 }];
-  return (
-    <>
-      <Greeting subtitle="Your vacancies, candidate pipeline and the talent market at a glance." />
-      <Stagger className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <StaggerItem><StatCard accent label="Active vacancies" value={7} icon={BriefcaseBusiness} /></StaggerItem>
-        <StaggerItem><StatCard label="New applicants" value={642} icon={Users} trend={18} /></StaggerItem>
-        <StaggerItem><StatCard label="Avg. candidate fit" value={74} suffix="%" icon={Target} trend={5} /></StaggerItem>
-        <StaggerItem><StatCard label="Avg. time to hire" value={19} suffix=" days" icon={CalendarClock} trend={-3} trendInvert /></StaggerItem>
-      </Stagger>
-      <div className="mt-6 grid gap-6 xl:grid-cols-2">
-        <Card>
-          <CardHeader title="Hiring funnel" subtitle="All active vacancies" icon={Users} />
-          <div className="space-y-3 p-5">
-            {funnel.map((f, i) => (
-              <div key={f.s} className="flex items-center gap-3">
-                <span className="w-24 text-sm text-muted">{f.s}</span>
-                <div className="h-9 flex-1 overflow-hidden rounded-lg bg-primary-soft/60">
-                  <div className="flex h-full items-center rounded-lg bg-gradient-to-r from-primary to-[#0e7490] px-3 text-xs font-bold text-white" style={{ width: `${Math.max(12, (f.v / funnel[0].v) * 100 * (1 - i * 0.05))}%` }}>
-                    {f.v.toLocaleString()}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-        <ChartCard title="Talent supply vs demand" subtitle="Index, 0–100 (demo)" icon={BarChart3} height={260}
-          legend={[{ label: "Demand", color: SERIES[0] }, { label: "Supply", color: SERIES[1] }]}
-          table={{ columns: ["Skill", "Demand", "Supply"], rows: SKILLS_BALANCE.map((s) => [s.skill, s.demand, s.supply]) }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={SKILLS_BALANCE.slice(0, 5)} layout="vertical" margin={{ top: 0, right: 8, left: 40, bottom: 0 }} barGap={2}>
-              <CartesianGrid {...gridProps} horizontal={false} vertical />
-              <XAxis type="number" {...axisProps} />
-              <YAxis type="category" dataKey="skill" {...axisProps} width={110} />
-              <Tooltip cursor={{ fill: "rgb(22 78 99 / 0.05)" }} content={<ChartTooltip />} />
-              <Bar dataKey="demand" name="Demand" fill={SERIES[0]} radius={[0, 4, 4, 0]} barSize={10} />
-              <Bar dataKey="supply" name="Supply" fill={SERIES[1]} radius={[0, 4, 4, 0]} barSize={10} />
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartCard>
-      </div>
-      <div className="mt-6 flex justify-end"><LinkButton href="/employer" iconRight={ArrowRight}>Open employer portal</LinkButton></div>
-    </>
-  );
-}
-
 /* ================================================================ Institution */
 function InstitutionDashboard() {
   return (
@@ -330,52 +282,6 @@ function InstitutionDashboard() {
         </Card>
       </div>
       <div className="mt-6 flex justify-end"><LinkButton href="/institution" iconRight={ArrowRight}>Open institution portal</LinkButton></div>
-    </>
-  );
-}
-
-/* ================================================================ Analyst */
-function AnalystDashboard() {
-  return (
-    <>
-      <Greeting subtitle="National labour market and economic indicators — filterable to district, sector, gender and age." />
-      <Stagger className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <StaggerItem><StatCard accent label="Unemployment rate" value={14.1} decimals={1} suffix="%" icon={Users} trend={-0.5} trendInvert hint="Q3 2026" /></StaggerItem>
-        <StaggerItem><StatCard label="Youth unemployment" value={19.0} decimals={1} suffix="%" icon={GraduationCap} trend={-0.6} trendInvert /></StaggerItem>
-        <StaggerItem><StatCard label="Labour force participation" value={59.4} decimals={1} suffix="%" icon={Activity} trend={0.5} /></StaggerItem>
-        <StaggerItem><StatCard label="Open vacancies" value={48720} icon={BriefcaseBusiness} trend={9} /></StaggerItem>
-      </Stagger>
-      <Card className="mt-6">
-        <CardHeader title="Youth unemployment by district" subtitle="Q3 2026 (illustrative)" icon={MapPin} />
-        <div className="p-5"><DistrictTileMap metric={(d) => d.youthUnemployment} format={(v) => `${v.toFixed(1)}%`} /></div>
-      </Card>
-      <div className="mt-6 grid gap-6 xl:grid-cols-2">
-        <ChartCard title="Labour force participation" subtitle="Quarterly, %" icon={TrendingUp} height={240}
-          table={{ columns: ["Quarter", "LFPR %"], rows: LABOUR_TREND.map((d) => [d.q, d.lfpr]) }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={LABOUR_TREND} margin={{ top: 5, right: 8, left: -18, bottom: 0 }}>
-              <defs><linearGradient id="lfpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={BRAND_MINT} stopOpacity={0.35} /><stop offset="1" stopColor={BRAND_MINT} stopOpacity={0} /></linearGradient></defs>
-              <CartesianGrid {...gridProps} />
-              <XAxis dataKey="q" {...axisProps} />
-              <YAxis {...axisProps} domain={[54, 61]} unit="%" />
-              <Tooltip content={<ChartTooltip unit="%" />} />
-              <Area type="monotone" dataKey="lfpr" name="Participation" stroke={BRAND} strokeWidth={2} fill="url(#lfpr)" />
-            </AreaChart>
-          </ResponsiveContainer>
-        </ChartCard>
-        <ChartCard title="Vacancies by sector" subtitle="Current open positions" icon={BarChart3} height={240}
-          table={{ columns: ["Sector", "Vacancies"], rows: DEMAND_BY_SECTOR.map((d) => [d.sector, d.vacancies]) }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={DEMAND_BY_SECTOR} margin={{ top: 5, right: 8, left: -10, bottom: 0 }}>
-              <CartesianGrid {...gridProps} />
-              <XAxis dataKey="sector" {...axisProps} interval={0} tick={{ fontSize: 9, fill: "#4b6b75" }} />
-              <YAxis {...axisProps} />
-              <Tooltip cursor={{ fill: "rgb(22 78 99 / 0.05)" }} content={<ChartTooltip />} />
-              <Bar dataKey="vacancies" name="Vacancies" fill={BRAND} radius={[4, 4, 0, 0]} maxBarSize={40} />
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartCard>
-      </div>
     </>
   );
 }
@@ -434,9 +340,7 @@ export default function DashboardPage() {
   const { role } = useApp();
   switch (role) {
     case "entrepreneur": return <EntrepreneurDashboard />;
-    case "employer": return <EmployerDashboard />;
     case "institution": return <InstitutionDashboard />;
-    case "analyst": return <AnalystDashboard />;
     case "admin": return <AdminDashboard />;
     case "student": return <SeekerDashboard student />;
     default: return <SeekerDashboard />;

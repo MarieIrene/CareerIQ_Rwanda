@@ -5,7 +5,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { CheckCircle2, Info, TriangleAlert, X } from "lucide-react";
 import type { Lang, DictKey } from "@/lib/i18n";
 import { translate } from "@/lib/i18n";
-import type { Role } from "@/lib/nav";
+import { ROLES, type Role } from "@/lib/nav";
 
 type ToastKind = "success" | "info" | "warning";
 interface Toast { id: number; kind: ToastKind; title: string; body?: string }
@@ -44,7 +44,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const saved = JSON.parse(localStorage.getItem("ciq-prefs") ?? "{}");
       /* eslint-disable react-hooks/set-state-in-effect -- hydrate from localStorage once */
-      if (saved.role) setRoleState(saved.role);
+      if (ROLES.some((r) => r.id === saved.role)) setRoleState(saved.role);
       if (saved.lang) setLangState(saved.lang);
       if (saved.prefs) setPrefsState((p) => ({ ...p, ...saved.prefs }));
       /* eslint-enable react-hooks/set-state-in-effect */
