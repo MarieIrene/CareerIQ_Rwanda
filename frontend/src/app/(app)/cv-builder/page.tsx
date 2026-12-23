@@ -9,9 +9,9 @@ import { USER } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const TEMPLATES = [
-  { id: "modern", name: "Modern", premium: false },
-  { id: "classic", name: "Classic", premium: false },
-  { id: "minimal", name: "Minimal", premium: true },
+  { id: "modern", name: "Modern" },
+  { id: "classic", name: "Classic" },
+  { id: "minimal", name: "Minimal" },
 ] as const;
 type T = (typeof TEMPLATES)[number]["id"];
 
@@ -46,7 +46,6 @@ export default function CvBuilderPage() {
                     {[...Array(5)].map((_, i) => <div key={i} className="mt-1.5 h-1 rounded-sm bg-line" style={{ width: `${90 - i * 12}%` }} />)}
                   </div>
                   <span className="mt-2 block">{t.name}</span>
-                  {t.premium && <span className="absolute top-1 right-1 rounded bg-secondary px-1 text-[9px] font-bold text-primary-dark">PRO</span>}
                 </button>
               ))}
             </div>

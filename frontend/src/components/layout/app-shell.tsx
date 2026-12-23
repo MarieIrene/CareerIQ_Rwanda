@@ -5,8 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Bell, ChevronDown, ChevronsLeft, Command, Globe, LayoutDashboard, LogOut, Menu, Search, Sparkles,
-  UserRound, X, Bot, BriefcaseBusiness, Lightbulb, BarChart3, ArrowRight, Check, FlaskConical, Crown,
+  Bell, ChevronDown, ChevronsLeft, Command, Globe, LayoutDashboard, LogOut, Menu, Search, Sparkles, UserRound, X, Bot, BriefcaseBusiness, Lightbulb, BarChart3, ArrowRight, Check, FlaskConical,
 } from "lucide-react";
 import { useApp } from "@/components/providers/app-provider";
 import { Logo, LogoMark } from "@/components/logo";
@@ -71,15 +70,6 @@ function SidebarContent({ collapsed, onNavigate }: { collapsed: boolean; onNavig
           </div>
         ))}
       </nav>
-      {!collapsed && (
-        <div className="m-3 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.02] p-4">
-          <div className="flex items-center gap-2 text-secondary"><Crown className="size-4" /><span className="text-xs font-bold tracking-wide uppercase">Premium</span></div>
-          <p className="mt-1.5 text-xs leading-relaxed text-white/70">Unlock 5-year forecasts, unlimited CV exports and priority job alerts.</p>
-          <Link href="/settings#billing" onClick={onNavigate} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:underline">
-            Upgrade with MoMo <ArrowRight className="size-3" />
-          </Link>
-        </div>
-      )}
     </div>
   );
 }

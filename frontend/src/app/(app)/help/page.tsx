@@ -20,7 +20,6 @@ const FAQS = [
   { q: "How do I verify my phone number?", a: "During registration we send a 6-digit code by SMS. Enter it within 10 minutes. You can request a new code from the verification screen." },
   { q: "Can I use CareerIQ without internet?", a: "Yes — dial the USSD code on any phone or use SMS commands. The Android app also keeps saved content available offline." },
   { q: "How do I delete my data?", a: "Go to My Profile → Privacy & data → Delete my account. Your data is erased within 30 days; anonymised statistics are kept." },
-  { q: "How do I pay for Premium?", a: "Go to Settings → Upgrade and pay with MTN Mobile Money or Airtel Money. You'll approve the payment on your phone with your PIN." },
 ];
 
 export default function HelpPage() {
